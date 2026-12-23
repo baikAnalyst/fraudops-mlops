@@ -4,7 +4,7 @@
 
 | 상황 | 현재 처리 | 근거 |
 | --- | --- | --- |
-| 관리자 세션 만료 또는 로그인 정보 오류 | 관리자 API 요청이 `401`이면 사용자 세션 상태를 초기화하고 로그인 화면으로 이동합니다. 로그인 자체가 실패하면 로그인 폼에 오류를 표시합니다. | [세션 및 로그인 처리](../../frontend/src/app/main.tsx) · [세션 만료 화면](../../frontend/docs/evaluation/17-session-expired-alerts-401.png) |
+| 관리자 세션 만료 또는 로그인 정보 오류 | 관리자 API 요청이 `401`이면 사용자 세션 상태를 초기화하고 로그인 화면으로 이동합니다. 로그인 자체가 실패하면 로그인 폼에 오류를 표시합니다. | [세션 및 로그인 처리](../../frontend/src/app/App.tsx) · [세션 만료 화면](../../frontend/docs/evaluation/17-session-expired-alerts-401.png) |
 | 거래 조회 실패 또는 API 연결 문제 | 존재하지 않는 거래를 조회하면 `404` 안내를 표시합니다. 공통 API 호출은 연결 실패·기본 15초 응답 제한 초과, 성공 응답의 JSON 콘텐츠 유형 불일치를 각각 화면에 전달할 수 있는 오류로 변환합니다. | [관리자 공통 API](../../frontend/src/shared/api.ts) · [없는 거래 조회 화면](../../frontend/docs/evaluation/15-logged-in-transaction-999999-404.png) |
 | 재학습 요청 또는 이력 조회 실패 | 요청이 `422`이면 거래의 확정 상태를 확인해 다시 선택하도록 안내하고, `503`이면 Airflow 연결과 DAG 활성화 상태 확인을 안내합니다. 실행 이력과 상세 조회 오류는 각각 표시합니다. 실패 후 같은 내용으로 다시 제출할 때는 기존 요청 키를 사용합니다. | [재학습 요청 및 이력 화면](../../frontend/src/features/retraining/RunHistory.tsx) · [기능별 연동 기록](../../frontend/docs/evaluation/frontend-requirements-status.md) |
 | 평가용 사기 라벨 부족으로 재학습 생략 | 상세 화면은 현재 `skipped_insufficient_evaluation_labels`를 결과 코드 그대로 표시합니다. | [실행 이력의 사유 표시](../../frontend/src/features/retraining/RunHistory.tsx) · [평가 라벨 검사](retraining.md) |

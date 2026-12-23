@@ -4,15 +4,13 @@ import { DRIFT_PATH } from '../drift/DriftMonitor';
 import { ArrowRight, RefreshCw } from 'lucide-react';
 import { type Page, type Transaction, type Api } from '../../shared/api';
 import { TagKind, Tag } from '../../shared/ui/Tag';
+import { type Check, type CheckState, type SystemStatus, STATE_TEXT, counts, fmtAgo, fmtDur, stateFor } from './statusRules';
+export type { Check, CheckState, SystemStatus };
 
 /** 연결 점검: 화면별 API와 상태 / Connection check */
 /* ───────── 시스템 상태 (연결 점검 개편) / System status ─────────
  * 이미 있는 API만 30초마다 불러 정상·주의·중단을 판정한다. 새 백엔드 API 없음.
  * Polls existing APIs every 30s; no new backend endpoints. */
-export type CheckState = 'ok' | 'warn' | 'down' | 'idle';
-export type Check = { key: string; name: string; desc: string; api: string; state: CheckState; value: string; ms: number | null; downSince: number | null };
-export type SystemStatus = { checks: Check[]; busy: boolean; checkedAt: number | null; recovered: string; run: () => Promise<void> };
-const SLOW_MS = 2000;
 const CHECK_DEFS: { key: string; name: string; desc: string; api: string; path: string; read: (j: unknown) => string }[] = [
   { key: 'server', name: '결제 서버', desc: 'FastAPI · 결제 받고 판정 돌려줌', api: 'GET /health', path: '/health', read: j => {
     if ((j as {status?:string} | null)?.status !== 'ok') throw new Error('Health check failed');
@@ -45,7 +43,7 @@ export function useSystemStatus(demo: boolean, api: Api): SystemStatus {
       const t0 = performance.now();
       try {
         const j = await api<unknown>(d.path); const ms = Math.round(performance.now() - t0);
-        return { ...base, state: ms > SLOW_MS ? 'warn' : 'ok', value: d.read(j), ms, downSince: null };
+        return { ...base, state: stateFor(ms), value: d.read(j), ms, downSince: null };
       } catch (e) {
         const st = (e as { status?: number }).status;
         return { ...base, state: 'down', value: st ? `${st} 오류` : e instanceof Error && e.message==='Health check failed' ? '정상 상태 미확인' : '응답 없음', ms: null, downSince: old?.downSince ?? Date.now() };
@@ -58,10 +56,6 @@ export function useSystemStatus(demo: boolean, api: Api): SystemStatus {
   useEffect(() => { let stop = false, timer: ReturnType<typeof setTimeout>; const loop = async () => { await run(); if (!stop) timer = setTimeout(loop, 30000); }; void loop(); return () => { stop = true; clearTimeout(timer); }; }, [run]);
   return { checks, busy, checkedAt, recovered, run };
 }
-function fmtDur(ms: number) { const s = Math.max(1, Math.round(ms / 1000)); return s < 60 ? `${s}초` : `${Math.round(s / 60)}분`; }
-export function fmtAgo(t: number | null) { if (!t) return '확인 전'; const s = Math.round((Date.now() - t) / 1000); return s < 5 ? '방금 확인' : s < 60 ? `${s}초 전 확인` : `${Math.round(s / 60)}분 전 확인`; }
-const STATE_TEXT: Record<CheckState, string> = { ok: '● 정상', warn: '● 주의', down: '● 중단', idle: '○ 확인 전' };
-function counts(checks: Check[]) { return { ok: checks.filter(c => c.state === 'ok').length, warn: checks.filter(c => c.state === 'warn').length, down: checks.filter(c => c.state === 'down').length }; }
 
 /** 모든 화면 맨 아래 뉴스줄 / Bottom ticker on every console screen */
 export function StatusTicker({ status }: { status: SystemStatus }) {

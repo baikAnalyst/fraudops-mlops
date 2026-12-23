@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { driftMetric, useDriftReport } from '../drift/DriftMonitor';
 import { type Api } from '../../shared/api';
 import { Tag } from '../../shared/ui/Tag';
-import { SystemStatus, fmtAgo } from '../system/SystemStatus';
+import { type SystemStatus, fmtAgo } from '../system/statusRules';
 
 /** ML 단계 상태 줄: 데이터 → 모델 → 기록 → 서빙 → 감시 → 재학습 → 배포 / ML pipeline status strip */
 const defaultFeed = '/pipeline.json';

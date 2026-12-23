@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import type { Metric } from '../../shared/pipeline';
-import { dateTime } from '../../shared/api';
+import { dateTime } from '../../shared/format';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
 type Window = { start: string; end: string; rows: number };

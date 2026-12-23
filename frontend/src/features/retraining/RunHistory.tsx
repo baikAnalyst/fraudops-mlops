@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
-import { ApiError, dateTime } from '../../shared/api';
+import { ApiError } from '../../shared/api';
+import { dateTime } from '../../shared/format';
 import { LiveComparison, RETRAINING_REQUESTS as REQUESTS, type RetrainingRun as Run } from '../models/LiveModelMetrics';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;

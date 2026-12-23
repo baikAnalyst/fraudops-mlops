@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { dateTime } from '../../shared/api';
+import { dateTime } from '../../shared/format';
 import type { CurrentModel } from './LiveModelMetrics';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
