@@ -7,7 +7,7 @@
  */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Tag } from '../ops/OpsViews'
+import { Tag } from '../../shared/ui/Tag'
 import { evaluation, days, type ThresholdRow } from '../../shared/backtestResults'
 import './modelErrors.css'
 

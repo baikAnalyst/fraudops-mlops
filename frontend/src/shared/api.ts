@@ -41,3 +41,5 @@ export const labels: Record<string, string> = { PROCEED: '정상 진행', BLOCKE
 Object.assign(labels, { PASS_REQUIRED: '추가 본인 확인 필요', PASS_RETRY: '본인 확인 재시도', PASS_EXPIRED: '본인 확인 만료', PASS_VERIFIED: '본인 확인 완료', PASS_FAILED: '본인 확인 실패', PASS_UNAVAILABLE: '인증 서비스 이용 불가', MODEL_LOAD_FAILED: '모델 불러오기 실패', INVALID_MODEL_SCORE: '유효하지 않은 모델 점수', PREDICTION_FAILED: '모델 예측 실패', MODEL_BUSY: '모델 처리 중', MODEL_UNAVAILABLE: '모델 이용 불가', PREDICTION_TIMEOUT: '모델 예측 시간 초과' });
 /** 알림 구분: 81점 즉시 차단 / 이메일 인증 실패 / Alert kind by decision reason */
 export const alertKind = (reason: string) => reason.startsWith('EMAIL_OTP_') ? { cls: 'otp', text: '이메일 인증 실패' } : { cls: 'high', text: '81점 즉시 차단' };
+
+export type Api = <T>(path: string, init?: RequestInit) => Promise<T>;

@@ -12,8 +12,13 @@ import { Replay } from '../features/replay/Replay';
 import { ErrorCostView, ModelHealthStrip, defaultCosts } from '../features/performance/ModelErrors';
 // 거래 시연(Simulation.tsx)은 /replay 와 겹쳐서 모의 결제 화면에서 뺌 (12-16)
 import { PaymentCheck } from '../features/payment/PaymentCheck';
-import { ConnectionView, DriftView, ModelView, PipelineStrip, StatusTicker, Tag, TodoBanner, useSystemStatus } from '../features/ops/OpsViews';
-import '../features/ops/ops.css';
+import { ConnectionView, StatusTicker, useSystemStatus } from '../features/system/SystemStatus';
+import { DriftView } from '../features/drift/DriftView';
+import { ModelView } from '../features/models/ModelView';
+import { PipelineStrip } from '../features/dashboard/PipelineStrip';
+import { Tag } from '../shared/ui/Tag';
+import { TodoBanner } from '../features/dashboard/TodoBanner';
+import './styles/ops.css';
 import '../features/simulation/simulation.css';
 
 function Badge({ status }: { status: string }) { return <span className={'badge ' + status.toLowerCase()}><i />{labels[status] || status}</span>; }
