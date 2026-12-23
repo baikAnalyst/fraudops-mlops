@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
-import { ApiError, dateTime } from './api';
-import { LiveComparison, RETRAINING_REQUESTS as REQUESTS, type RetrainingRun as Run } from './LiveModelMetrics';
+import { ApiError, dateTime } from '../../shared/api';
+import { LiveComparison, RETRAINING_REQUESTS as REQUESTS, type RetrainingRun as Run } from '../models/LiveModelMetrics';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
 export type ReviewSelection = { ids: number[]; toggle: (id: number) => void };

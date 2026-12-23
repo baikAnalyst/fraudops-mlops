@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { dateTime } from './api';
+import { dateTime } from '../../shared/api';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
 type Matrix = { tn: number; fp: number; fn: number; tp: number };

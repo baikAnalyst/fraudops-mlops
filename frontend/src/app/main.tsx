@@ -1,20 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { RetrainingReview, type ReviewSelection } from './RunHistory';
-import { LiveComparison, useCurrentModel, useLatestComparison } from './LiveModelMetrics';
+import { RetrainingReview, type ReviewSelection } from '../features/retraining/RunHistory';
+import { LiveComparison, useCurrentModel, useLatestComparison } from '../features/models/LiveModelMetrics';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Activity, ArrowDownLeft, ArrowRight, Bell, Check, ChevronRight, CreditCard, Database, LayoutDashboard, LogOut, MailX, RefreshCw, Scale, Shield, ShieldAlert, ShieldCheck, SlidersHorizontal, X, Zap } from 'lucide-react';
-import { Alert, ApiError, alertKind, Dashboard, Page, Transaction, User, dateTime, initialAlerts, initialTransactions, labels, POLICY_BANDS_LABEL, request, sampleSources, score } from './api';
-import './style.css';
-import { ThemeSelector } from './theme';
-import './theme.css';
-import { Replay } from './Replay';
-import { ErrorCostView, ModelHealthStrip, defaultCosts } from './ModelErrors';
+import { Alert, ApiError, alertKind, Dashboard, Page, Transaction, User, dateTime, initialAlerts, initialTransactions, labels, POLICY_BANDS_LABEL, request, sampleSources, score } from '../shared/api';
+import './styles/style.css';
+import { ThemeSelector } from '../shared/theme';
+import './styles/theme.css';
+import { Replay } from '../features/replay/Replay';
+import { ErrorCostView, ModelHealthStrip, defaultCosts } from '../features/performance/ModelErrors';
 // 거래 시연(Simulation.tsx)은 /replay 와 겹쳐서 모의 결제 화면에서 뺌 (12-16)
-import { PaymentCheck } from './PaymentCheck';
-import { ConnectionView, DriftView, ModelView, PipelineStrip, StatusTicker, Tag, TodoBanner, useSystemStatus } from './OpsViews';
-import './ops.css';
-import './simulation.css';
+import { PaymentCheck } from '../features/payment/PaymentCheck';
+import { ConnectionView, DriftView, ModelView, PipelineStrip, StatusTicker, Tag, TodoBanner, useSystemStatus } from '../features/ops/OpsViews';
+import '../features/ops/ops.css';
+import '../features/simulation/simulation.css';
 
 function Badge({ status }: { status: string }) { return <span className={'badge ' + status.toLowerCase()}><i />{labels[status] || status}</span>; }
 function App() {

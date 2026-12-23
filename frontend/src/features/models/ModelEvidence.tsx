@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { evaluation, days, seedText, type Evidence } from './backtestResults'
+import { evaluation, days, seedText, type Evidence } from '../../shared/backtestResults'
 import './modelEvidence.css'
 
 const { evidence, test, baseline, candidate } = evaluation

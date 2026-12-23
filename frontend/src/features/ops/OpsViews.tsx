@@ -6,18 +6,18 @@
  *   백엔드 검토 전이므로 화면에서 "예시"로만 보여 줌. Document numbers are shown as examples only.
  */
 /// <reference types="vite/client" />
-import { stages, metricFor, type Metric, type Stage } from './pipeline';
+import { stages, metricFor, type Metric, type Stage } from '../../shared/pipeline';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ModelEvidence } from './ModelEvidence';
-import { ModelCharts } from './ModelCharts';
-import { ConfusionCard } from './ModelErrors';
-import { evaluation, days, driftBacktest, type Evidence } from './backtestResults';
-import { LiveComparison, type CurrentModel, type RetrainingRun } from './LiveModelMetrics';
-import { useModelSwitch } from './ModelSwitch';
-import { DRIFT_PATH, DriftMonitorCard, driftMetric, useDriftReport } from './DriftMonitor';
+import { ModelEvidence } from '../models/ModelEvidence';
+import { ModelCharts } from '../models/ModelCharts';
+import { ConfusionCard } from '../performance/ModelErrors';
+import { evaluation, days, driftBacktest, type Evidence } from '../../shared/backtestResults';
+import { LiveComparison, type CurrentModel, type RetrainingRun } from '../models/LiveModelMetrics';
+import { useModelSwitch } from '../models/ModelSwitch';
+import { DRIFT_PATH, DriftMonitorCard, driftMetric, useDriftReport } from '../drift/DriftMonitor';
 import { ArrowRight, RefreshCw } from 'lucide-react';
-import type { Alert, Page, Transaction } from './api';
+import type { Alert, Page, Transaction } from '../../shared/api';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
 export type TagKind = 'live' | 'example' | 'backend' | 'backtest' | 'sim' | 'assume';

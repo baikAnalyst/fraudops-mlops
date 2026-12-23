@@ -58,12 +58,12 @@ https://github.com/user-attachments/assets/59c9a6db-d468-4062-98f3-b215f62915d3
 
 ## 프론트 변경 (반영됨)
 
-- `frontend/src/main.tsx`: 인증 경로를 백엔드 OpenAPI에 맞춤 (`/admin/auth/login|me|logout` → `/admin/login|me|logout`). 거래 목록 줄 전체 클릭으로 상세 이동 (`10-row-click-fix-transaction-4.png`). 새 패턴 검토 대상 탭·상세 검토 칸.
-- `frontend/src/PaymentCheck.tsx`: 결제 판정 흐름 확인 화면 (모의 인증, 이메일 인증번호) 서버에서 새 상태를 받으면 이전 오류 안내를 지움.
-- `frontend/src/main.tsx`: 로그인 화면의 "인증 연동 대기" 안내 삭제, API 모드 안내를 "서버 응답 기준으로 표시합니다."로 변경.
+- `frontend/src/app/main.tsx`: 인증 경로를 백엔드 OpenAPI에 맞춤 (`/admin/auth/login|me|logout` → `/admin/login|me|logout`). 거래 목록 줄 전체 클릭으로 상세 이동 (`10-row-click-fix-transaction-4.png`). 새 패턴 검토 대상 탭·상세 검토 칸.
+- `frontend/src/features/payment/PaymentCheck.tsx`: 결제 판정 흐름 확인 화면 (모의 인증, 이메일 인증번호) 서버에서 새 상태를 받으면 이전 오류 안내를 지움.
+- `frontend/src/app/main.tsx`: 로그인 화면의 "인증 연동 대기" 안내 삭제, API 모드 안내를 "서버 응답 기준으로 표시합니다."로 변경.
 - `frontend/vite.config.ts`, `frontend/run-dev.ps1`: 개발 서버가 결제 키·시연 토큰을 서버 쪽에서만 붙임.
-- `frontend/src/main.tsx`, `api.ts`, `ops.css`: 고위험 알림·대시보드 미리보기에서 이메일 인증 실패 차단은 노란 딱지와 사유(5회 틀림 / 시간 만료)로, 81점 즉시 차단은 빨간 딱지로 구분. 대시보드 카드 설명에 집계 기준 표기 (`20-alerts-unread-3-otp-yellow.png`).
-- `frontend/src/PaymentCheck.tsx`: 81점 차단처럼 인증이 없는 결과는 화면 딱지를 `TEST · 인증 없음`으로 표시 (전에는 `PASS_MOCK`으로 잘못 보임, `18-email-81-blocked.png`).
+- `frontend/src/app/main.tsx`, `api.ts`, `ops.css`: 고위험 알림·대시보드 미리보기에서 이메일 인증 실패 차단은 노란 딱지와 사유(5회 틀림 / 시간 만료)로, 81점 즉시 차단은 빨간 딱지로 구분. 대시보드 카드 설명에 집계 기준 표기 (`20-alerts-unread-3-otp-yellow.png`).
+- `frontend/src/features/payment/PaymentCheck.tsx`: 81점 차단처럼 인증이 없는 결과는 화면 딱지를 `TEST · 인증 없음`으로 표시 (전에는 `PASS_MOCK`으로 잘못 보임, `18-email-81-blocked.png`).
 
 ## 19. 2026-12-21 이메일 인증 재확인
 

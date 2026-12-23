@@ -28,11 +28,11 @@
 
 | 원칙 | 화면에서 한 것 | 근거 |
 | --- | --- | --- |
-| 숫자는 한 곳에서 | 평가 숫자를 `src/backtestResults.ts` 하나로 모으고, 표·혼동행렬·설명 문장을 모두 여기서 계산 | [17fcbe9](https://github.com/GitJANG961013/fraudops-mlops/commit/17fcbe9) · [1bba371](https://github.com/GitJANG961013/fraudops-mlops/commit/1bba371) |
+| 숫자는 한 곳에서 | 평가 숫자를 `src/shared/backtestResults.ts` 하나로 모으고, 표·혼동행렬·설명 문장을 모두 여기서 계산 | [17fcbe9](https://github.com/GitJANG961013/fraudops-mlops/commit/17fcbe9) · [1bba371](https://github.com/GitJANG961013/fraudops-mlops/commit/1bba371) |
 | 실제와 예시를 구분 | 서버 값은 '연결됨', 문서 값은 '예시', 없는 기능은 '미연동', 확인하지 못한 값은 '미확인' | [09c1dab](https://github.com/GitJANG961013/fraudops-mlops/commit/09c1dab) |
 | 성능을 비용으로 | 재현율·정밀도를 놓친 금액과 고객 불편 비용으로 바꿔 임계값을 비교 | `/admin/errors` |
 | 모델 교체는 운영 흐름으로 | 자동 평가, 담당자 승인, 자동 교체, 복구, 이력을 한 화면에서 처리 | [a55afc6](https://github.com/GitJANG961013/fraudops-mlops/commit/a55afc6) · [03b4f01](https://github.com/GitJANG961013/fraudops-mlops/commit/03b4f01) |
-| 같은 결제는 한 번만 | 결과를 받지 못한 결제는 같은 Idempotency-Key로 다시 보내, 새로고침 뒤에도 중복 저장되지 않음 | `src/PaymentCheck.tsx` |
+| 같은 결제는 한 번만 | 결과를 받지 못한 결제는 같은 Idempotency-Key로 다시 보내, 새로고침 뒤에도 중복 저장되지 않음 | `src/features/payment/PaymentCheck.tsx` |
 | 시간 순서 지키기 | 학습·평가 구간을 거래일 일차로 표시하고, 원본 거래를 시간순으로 재생 | `/replay` |
 
 ## 검증 기록

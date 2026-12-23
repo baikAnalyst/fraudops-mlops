@@ -7,8 +7,8 @@
  */
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Tag } from './OpsViews'
-import { evaluation, days, type ThresholdRow } from './backtestResults'
+import { Tag } from '../ops/OpsViews'
+import { evaluation, days, type ThresholdRow } from '../../shared/backtestResults'
 import './modelErrors.css'
 
 const SRC = 'https://github.com/GitJANG961013/fraudops-mlops/blob/3b2312728f50532b6b4fa7edcee18acc3436fa12/'

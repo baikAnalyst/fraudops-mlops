@@ -5,8 +5,8 @@
  * - 값이 없으면 0으로 바꾸지 않고 "판정 보류"·"라벨 대기"로 표시 / Missing values are never shown as zero
  */
 import { useEffect, useState } from 'react';
-import type { Metric } from './pipeline';
-import { dateTime } from './api';
+import type { Metric } from '../../shared/pipeline';
+import { dateTime } from '../../shared/api';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
 type Window = { start: string; end: string; rows: number };

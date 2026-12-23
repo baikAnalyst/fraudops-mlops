@@ -7,7 +7,7 @@
  * Same UI in every mode; only the submit button depends on the transition worker being enabled.
  */
 import { useEffect, useRef, useState } from 'react';
-import { dateTime } from './api';
+import { dateTime } from '../../shared/api';
 import type { CurrentModel } from './LiveModelMetrics';
 
 type Api = <T>(path: string, init?: RequestInit) => Promise<T>;
